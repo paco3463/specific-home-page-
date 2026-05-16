@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Blanca | Rousseau Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ff7745',
+                        brandDark: '#1e1b4b', 
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(to top, rgba(30,27,75,0.9) 0%, rgba(30,27,75,0.2) 40%, transparent 100%);
+        }
+
+        /* Logo Styles */
+        .logo-box {
+            background-color: #ff7745;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            font-size: 42px;
+            font-weight: normal;
+            line-height: 1;
+            padding-top: 8px; 
+        }
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-left: 12px;
+        }
+        .logo-text-main {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: 0.05em;
+        }
+        .logo-text-sub {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-weight: 300;
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        /* Typographic Outline */
+        .text-outline-dark {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(30, 27, 75, 0.4);
+            transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+        }
+        .hover-fill:hover .text-outline-dark {
+            color: #1e1b4b;
+            -webkit-text-stroke: 0px;
+        }
+
+        /* Editorial Image Hover */
+        .editorial-img-container {
+            overflow: hidden;
+            background-color: #fafafa;
+        }
+        .editorial-img {
+            transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1), filter 1s ease;
+            filter: grayscale(80%) contrast(1.1);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .editorial-img-container:hover .editorial-img {
+            transform: scale(1.03);
+            filter: grayscale(0%) contrast(1);
+        }
+
+        /* Reveal Animations */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease-out forwards;
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="text-brandDark antialiased selection:bg-brand selection:text-white">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 py-8 px-6 md:px-12 flex justify-between items-center transition-all duration-300 bg-transparent text-white" id="main-header">
+        <a href="index.html" class="flex items-center group">
+            <div class="logo-box transition-transform duration-500 group-hover:scale-105">r</div>
+            <div class="logo-text-container">
+                <div class="logo-text-main">ROUSSEAU</div>
+                <div class="logo-text-sub">CONSTRUCTION</div>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex space-x-10 font-sans text-sm tracking-[0.2em] font-light uppercase items-center">
+            <a href="index.html#work" class="hover:text-brand transition-colors duration-300">Work</a>
+            <a href="index.html#services" class="hover:text-brand transition-colors duration-300">Services</a>
+            <a href="index.html#company" class="hover:text-brand transition-colors duration-300">Company</a>
+            <a href="custom-homes.html" class="text-brand border-b border-brand pb-1">Archive</a>
+        </nav>
+
+        <button class="md:hidden focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Project Hero Section -->
+    <section class="relative h-[85vh] w-full flex items-end justify-start overflow-hidden pb-20 px-6 md:px-12">
+        <div class="absolute inset-0 z-0">
+            <!-- Using 3.jpg as the project hero image -->
+            <img src="3.jpg" alt="Villa Blanca Hero" class="w-full h-full object-cover object-center transform scale-105" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2850&q=80'" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div>
+                <a href="custom-homes.html" class="inline-flex items-center text-white/70 hover:text-brand transition-colors font-sans text-[10px] tracking-widest uppercase mb-8 reveal-text">
+                    <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Back to Archive
+                </a>
+                <h1 class="text-white font-sans font-bold text-5xl md:text-7xl lg:text-8xl leading-none mb-4 reveal-text delay-1 uppercase tracking-tighter">
+                    Villa Blanca
+                </h1>
+                <span class="text-brand font-sans tracking-[0.3em] text-xs uppercase block reveal-text delay-2">Miami Beach, FL</span>
+            </div>
+            
+            <div class="reveal-text delay-3 hidden md:block">
+                <a href="#gallery" class="w-12 h-12 border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-brand hover:border-brand hover:text-white transition-all duration-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Specifications Grid -->
+    <section class="w-full bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-gray-100">
+            <div class="p-6 md:p-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <span class="font-sans font-bold text-[9px] tracking-[0.3em] uppercase text-brandDark/50 mb-2 block">Area</span>
+                <span class="font-sans font-bold text-xl md:text-2xl text-brandDark">12,500 <span class="text-sm font-light text-brandDark/70">Sq Ft</span></span>
+            </div>
+            <div class="p-6 md:p-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <span class="font-sans font-bold text-[9px] tracking-[0.3em] uppercase text-brandDark/50 mb-2 block">Bedrooms</span>
+                <span class="font-sans font-bold text-xl md:text-2xl text-brandDark">6</span>
+            </div>
+            <div class="p-6 md:p-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <span class="font-sans font-bold text-[9px] tracking-[0.3em] uppercase text-brandDark/50 mb-2 block">Bathrooms</span>
+                <span class="font-sans font-bold text-xl md:text-2xl text-brandDark">5.5</span>
+            </div>
+            <div class="p-6 md:p-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <span class="font-sans font-bold text-[9px] tracking-[0.3em] uppercase text-brandDark/50 mb-2 block">Completed</span>
+                <span class="font-sans font-bold text-xl md:text-2xl text-brandDark">2025</span>
+            </div>
+            <div class="p-6 md:p-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <span class="font-sans font-bold text-[9px] tracking-[0.3em] uppercase text-brandDark/50 mb-2 block">Architecture</span>
+                <span class="font-sans font-bold text-xl md:text-2xl text-brandDark truncate w-full" title="Vanguard Studio">Vanguard</span>
+            </div>
+            <div class="p-6 md:p-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <span class="font-sans font-bold text-[9px] tracking-[0.3em] uppercase text-brandDark/50 mb-2 block">Style</span>
+                <span class="font-sans font-bold text-xl md:text-2xl text-brandDark">Modernist</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Narrative -->
+    <section class="py-32 px-6 md:px-12 bg-[#fafafa] flex flex-col md:flex-row gap-16 justify-center items-center hover-fill group">
+        <div class="max-w-3xl text-center md:text-center mx-auto">
+            <span class="text-brand font-sans font-bold text-[10px] tracking-[0.3em] uppercase block mb-6">The Concept</span>
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-sans font-light uppercase tracking-tighter text-outline-dark mb-10 leading-tight">
+                An interplay of light, <br/>shadow, and structural purity.
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 text-left">
+                <p class="font-sans font-light text-brandDark/70 leading-relaxed text-sm md:text-base">
+                    Situated on a prime waterfront lot in Miami Beach, Villa Blanca was conceived as a monolithic sculpture carved to let the natural environment flow through its living spaces. The extensive use of board-formed concrete and structural glass required millimeter-perfect execution.
+                </p>
+                <p class="font-sans font-light text-brandDark/70 leading-relaxed text-sm md:text-base">
+                    Our team faced unique logistical challenges securing the deep foundation within feet of the bay. The resulting home is a testament to uncompromised engineering disguised as effortless, weightless luxury.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-[1600px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Full Width Image -->
+            <div class="editorial-img-container aspect-[21/9] md:col-span-2">
+                <img src="3.jpg" alt="Villa Blanca Exterior" class="editorial-img" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3'" />
+            </div>
+
+            <!-- Half Width Images -->
+            <div class="editorial-img-container aspect-[4/5]">
+                <img src="3.jpg" alt="Villa Blanca Interior Detail" class="editorial-img" onerror="this.src='https://images.unsplash.com/photo-1613490908592-fd5e23f990a4?ixlib=rb-4.0.3'" />
+            </div>
+            
+            <div class="editorial-img-container aspect-[4/5]">
+                <img src="3.jpg" alt="Villa Blanca Poolside" class="editorial-img" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3'" />
+            </div>
+
+            <!-- Full Width Image -->
+            <div class="editorial-img-container aspect-[16/9] md:col-span-2">
+                <img src="3.jpg" alt="Villa Blanca Twilight View" class="editorial-img" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3'" />
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Next Project Navigation Block -->
+    <a href="#" class="block w-full bg-brandDark py-32 px-6 text-center group transition-colors duration-500 hover:bg-brand relative overflow-hidden">
+        <!-- Background subtle image reveal on hover -->
+        <div class="absolute inset-0 z-0 opacity-0 group-hover:opacity-20 transition-opacity duration-700">
+             <img src="3.jpg" alt="Next Project" class="w-full h-full object-cover grayscale" />
+        </div>
+        
+        <div class="relative z-10 flex flex-col items-center justify-center">
+            <span class="text-white/50 font-sans font-bold text-[10px] tracking-[0.4em] uppercase mb-4 block group-hover:text-white transition-colors">Next Project</span>
+            <h2 class="text-white font-sans font-bold text-5xl md:text-7xl uppercase tracking-tighter">
+                The Palmer Residence
+            </h2>
+            <div class="mt-8 text-white/50 group-hover:text-white transform group-hover:translate-x-2 transition-all duration-300">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </div>
+        </div>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-white text-brandDark py-20 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                 <a href="index.html" class="flex items-center mb-6">
+                    <div class="logo-box bg-brand text-white">r</div>
+                    <div class="logo-text-container text-brandDark">
+                        <div class="logo-text-main">ROUSSEAU</div>
+                        <div class="logo-text-sub">CONSTRUCTION</div>
+                    </div>
+                </a>
+                <p class="font-sans font-light text-brandDark/60 text-sm max-w-sm">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+                </p>
+            </div>
+            
+            <div>
+                <h5 class="font-sans font-bold text-lg mb-6 text-brand">Connect</h5>
+                <ul class="space-y-4 font-sans font-light text-sm text-brandDark/70">
+                    <li><a href="#" class="hover:text-brand transition-colors">Instagram</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">LinkedIn</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">Facebook</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h5 class="font-sans font-bold text-lg mb-6 text-brand">Contact</h5>
+                <ul class="space-y-4 font-sans font-light text-sm text-brandDark/70">
+                    <li>Coral Gables, FL</li>
+                    <li>info@rousseauconstruction.com</li>
+                    <li>+1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-gray-200 text-center md:text-left flex flex-col md:flex-row justify-between items-center text-xs font-sans font-light text-brandDark/50 tracking-wider">
+            <p>&copy; 2026 Rousseau Construction. All rights reserved.</p>
+            <div class="space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-brandDark transition-colors">Privacy</a>
+                <a href="#" class="hover:text-brandDark transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Header Scroll Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('main-header');
+            const logoText = document.querySelectorAll('.logo-text-main, .logo-text-sub');
+            const navLinks = document.querySelectorAll('nav a');
+            const mobileBtn = document.querySelector('button.md\\:hidden');
+
+            window.addEventListener('scroll', () => {
+                // Change header styling past hero section
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-white', 'shadow-md', 'py-4');
+                    header.classList.remove('py-8', 'bg-transparent', 'text-white');
+                    header.classList.add('text-brandDark');
+                } else {
+                    header.classList.remove('bg-white', 'shadow-md', 'py-4', 'text-brandDark');
+                    header.classList.add('py-8', 'bg-transparent', 'text-white');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
